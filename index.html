@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Animation Companies in India</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f4f4;
+      color: #333;
+    }
+
+    header {
+      background-color: #222;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+    }
+
+    .search-container {
+      padding: 20px;
+      text-align: center;
+    }
+
+    input[type="text"] {
+      width: 60%;
+      padding: 10px;
+      font-size: 16px;
+      border: 2px solid #555;
+      border-radius: 5px;
+    }
+
+    .company-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 20px;
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      width: 300px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .card-content {
+      padding: 20px;
+    }
+
+    .card h3 {
+      margin-top: 0;
+      color: #007bff;
+    }
+
+    .card p {
+      margin: 10px 0;
+      font-size: 14px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #222;
+      color: white;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 600px) {
+      input[type="text"] {
+        width: 90%;
+      }
+
+      .card {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Top Animation Companies in India</h1>
+    <p>Explore some of the leading animation studios in the country</p>
+  </header>
+
+  <div class="search-container">
+    <input type="text" id="searchInput" placeholder="Search for a company..." onkeyup="filterCompanies()">
+  </div>
+
+  <div class="company-grid" id="companyGrid">
+    <!-- Cards will be injected here -->
+  </div>
+
+  <footer>
+    &copy; 2025 Animation Explorer | Built with HTML, CSS & JS
+  </footer>
+
+  <script>
+    const companies = [
+      {
+        name: "Green Gold Animation",
+        location: "Hyderabad",
+        description: "Creators of the famous 'Chhota Bheem' series. Known for children's content and merchandising.",
+        website: "https://www.greengold.tv"
+      },
+      {
+        name: "Toonz Animation India",
+        location: "Trivandrum, Kerala",
+        description: "A pioneering studio creating high-quality 2D and 3D animation for global clients.",
+        website: "https://www.toonz.co"
+      },
+      {
+        name: "DQ Entertainment",
+        location: "Hyderabad",
+        description: "One of India's largest animation companies with global partnerships in TV and film production.",
+        website: "https://www.dqentertainment.com"
+      },
+      {
+        name: "Tata Elxsi",
+        location: "Bangalore",
+        description: "Works on visual effects, animation, and design for multiple industries including entertainment.",
+        website: "https://www.tataelxsi.com"
+      },
+      {
+        name: "Reliance Animation",
+        location: "Pune",
+        description: "Part of Reliance MediaWorks, known for 'Little Krishna' and other notable projects.",
+        website: "https://www.relianceanimation.com"
+      },
+      {
+        name: "Pentamedia Graphics",
+        location: "Chennai",
+        description: "Early Indian CGI and 3D animation studio, known for films like 'Pandavas' and 'Sinbad'.",
+        website: "https://www.pentamedia.in"
+      },
+      {
+        name: "Crest Animation Studios",
+        location: "Mumbai",
+        description: "Worked on Hollywood and Indian animation films; acquired by DHX Media.",
+        website: "https://www.dhxmedia.com"
+      },
+      {
+        name: "MAAC Studios",
+        location: "Multiple Locations",
+        description: "Also a leading animation training institute with its own animation studio projects.",
+        website: "https://www.maacindia.com"
+      }
+    ];
+
+    function renderCompanies(data) {
+      const grid = document.getElementById('companyGrid');
+      grid.innerHTML = '';
+
+      data.forEach(company => {
+        const card = document.createElement('div');
+        card.className = 'card';
+
+        card.innerHTML = `
+          <div class="card-content">
+            <h3>${company.name}</h3>
+            <p><strong>Location:</strong> ${company.location}</p>
+            <p>${company.description}</p>
+            <a href="${company.website}" target="_blank">Visit Website</a>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+
+    function filterCompanies() {
+      const input = document.getElementById('searchInput').value.toLowerCase();
+      const filtered = companies.filter(c => 
+        c.name.toLowerCase().includes(input) || 
+        c.location.toLowerCase().includes(input) ||
+        c.description.toLowerCase().includes(input)
+      );
+      renderCompanies(filtered);
+    }
+
+    // Initial render
+    renderCompanies(companies);
+  </script>
+
+</body>
+</html>
