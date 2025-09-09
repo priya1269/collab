@@ -1,87 +1,190 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Animation Companies in India</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Animation Companies in India - Animated Dashboard</title>
   <style>
+    /* Reset & basics */
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background-color: #f4f4f4;
+      background: #f0f4f8;
       color: #333;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
     header {
       background-color: #222;
-      color: white;
-      padding: 20px;
+      color: #fff;
+      padding: 2rem 1rem;
       text-align: center;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+      user-select: none;
     }
 
-    h1 {
+    header h1 {
       margin: 0;
+      font-weight: 700;
+      font-size: 2.2rem;
+      animation: bounceIn 1s ease forwards;
     }
 
+    header p {
+      margin: 0.5rem 0 0;
+      font-weight: 400;
+      font-style: italic;
+      color: #ccc;
+      animation: fadeIn 1.5s ease forwards;
+    }
+
+    /* Search input */
     .search-container {
-      padding: 20px;
+      padding: 1rem 1rem 2rem;
       text-align: center;
+      background: white;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.1);
     }
 
     input[type="text"] {
       width: 60%;
-      padding: 10px;
-      font-size: 16px;
-      border: 2px solid #555;
-      border-radius: 5px;
+      max-width: 400px;
+      padding: 12px 15px;
+      font-size: 1rem;
+      border: none;
+      border-bottom: 3px solid #ccc;
+      outline: none;
+      transition: border-color 0.3s ease;
+      background: #fafafa;
+      border-radius: 0;
     }
 
+    input[type="text"]:focus {
+      border-bottom-color: #007bff;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0,123,255,0.2);
+    }
+
+    /* Company cards grid */
     .company-grid {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      padding: 20px;
+      padding: 1rem 1rem 3rem;
       gap: 20px;
+      flex-grow: 1;
     }
 
+    /* Card style and animation */
     .card {
       background: white;
-      width: 300px;
-      border-radius: 10px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      width: 280px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
       transition: transform 0.3s ease, box-shadow 0.3s ease;
       cursor: pointer;
-      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      animation: fadeInUp 0.6s forwards;
+      padding: 1.5rem;
+      position: relative;
     }
 
     .card:hover {
-      transform: scale(1.03);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-    }
-
-    .card-content {
-      padding: 20px;
+      transform: scale(1.05);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+      z-index: 10;
     }
 
     .card h3 {
       margin-top: 0;
       color: #007bff;
+      font-weight: 700;
+      font-size: 1.4rem;
+      cursor: default;
+      transition: transform 0.3s ease;
+      user-select: none;
+    }
+
+    .card h3:hover {
+      animation: bounce 0.6s;
     }
 
     .card p {
-      margin: 10px 0;
-      font-size: 14px;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      margin: 0.5rem 0 1rem;
+      flex-grow: 1;
+      color: #555;
     }
 
-    footer {
-      text-align: center;
-      padding: 20px;
-      background-color: #222;
-      color: white;
-      margin-top: 40px;
+    .card a {
+      color: #007bff;
+      text-decoration: none;
+      font-weight: 600;
+      align-self: flex-start;
+      transition: color 0.3s ease;
     }
 
-    @media (max-width: 600px) {
+    .card a:hover {
+      color: #0056b3;
+      text-decoration: underline;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      0% {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes bounceIn {
+      0%, 20%, 40%, 60%, 80%, 100% {
+        transform: translateY(0);
+      }
+      30% {
+        transform: translateY(-15px);
+      }
+      50% {
+        transform: translateY(-7px);
+      }
+      70% {
+        transform: translateY(-3px);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 700px) {
       input[type="text"] {
         width: 90%;
       }
@@ -90,25 +193,40 @@
         width: 90%;
       }
     }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background-color: #222;
+      color: #fff;
+      font-size: 0.9rem;
+      user-select: none;
+      box-shadow: 0 -3px 8px rgba(0,0,0,0.3);
+    }
   </style>
 </head>
 <body>
-
   <header>
     <h1>Top Animation Companies in India</h1>
-    <p>Explore some of the leading animation studios in the country</p>
+    <p>Explore leading animation studios with smooth interactive effects</p>
   </header>
 
   <div class="search-container">
-    <input type="text" id="searchInput" placeholder="Search for a company..." onkeyup="filterCompanies()">
+    <input
+      type="text"
+      id="searchInput"
+      placeholder="Search for a company..."
+      onkeyup="filterCompanies()"
+      aria-label="Search Animation Companies"
+    />
   </div>
 
-  <div class="company-grid" id="companyGrid">
-    <!-- Cards will be injected here -->
-  </div>
+  <main class="company-grid" id="companyGrid" role="list" aria-live="polite" aria-atomic="true">
+    <!-- Cards injected here -->
+  </main>
 
   <footer>
-    &copy; 2025 Animation Explorer | Built with HTML, CSS & JS
+    &copy; 2025 Animation Explorer | Built with HTML, CSS & JavaScript
   </footer>
 
   <script>
@@ -158,7 +276,7 @@
       {
         name: "MAAC Studios",
         location: "Multiple Locations",
-        description: "Also a leading animation training institute with its own animation studio projects.",
+        description: "Leading animation training institute with its own studio projects.",
         website: "https://www.maacindia.com"
       }
     ];
@@ -167,17 +285,18 @@
       const grid = document.getElementById('companyGrid');
       grid.innerHTML = '';
 
-      data.forEach(company => {
-        const card = document.createElement('div');
+      data.forEach((company, i) => {
+        const card = document.createElement('article');
         card.className = 'card';
+        card.style.animationDelay = `${i * 0.1}s`;
+        card.setAttribute('role', 'listitem');
+        card.tabIndex = 0;
 
         card.innerHTML = `
-          <div class="card-content">
-            <h3>${company.name}</h3>
-            <p><strong>Location:</strong> ${company.location}</p>
-            <p>${company.description}</p>
-            <a href="${company.website}" target="_blank">Visit Website</a>
-          </div>
+          <h3>${company.name}</h3>
+          <p><strong>Location:</strong> ${company.location}</p>
+          <p>${company.description}</p>
+          <a href="${company.website}" target="_blank" rel="noopener noreferrer" aria-label="Visit website of ${company.name}">Visit Website</a>
         `;
 
         grid.appendChild(card);
@@ -186,8 +305,8 @@
 
     function filterCompanies() {
       const input = document.getElementById('searchInput').value.toLowerCase();
-      const filtered = companies.filter(c => 
-        c.name.toLowerCase().includes(input) || 
+      const filtered = companies.filter(c =>
+        c.name.toLowerCase().includes(input) ||
         c.location.toLowerCase().includes(input) ||
         c.description.toLowerCase().includes(input)
       );
@@ -197,6 +316,5 @@
     // Initial render
     renderCompanies(companies);
   </script>
-
 </body>
 </html>
